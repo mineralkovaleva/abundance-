@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRL Network: Biotechnical Human Optimization Ecosystem</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ОСНОВНЫЕ НАСТРОЙКИ СТИЛЯ */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #0f172a;
+            padding: 40px 20px;
+            font-family: 'Urbanist', sans-serif;
+            color: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            overflow-x: hidden;
+        }
+
+        /* Стиль языкового переключателя */
+        .lang-control-panel {
+            position: absolute; top: 20px; right: 40px; display: flex; gap: 10px; z-index: 100;
+        }
+        .lang-btn {
+            background: #090d16; border: 1px solid #1e295d; color: #94a3b8; padding: 6px 14px;
+            border-radius: 6px; font-family: 'Orbitron', sans-serif; font-size: 12px;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .lang-btn.active {
+            border-color: #00f2ff; color: #00f2ff; box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+        }
+        .lang-btn:hover:not(.active) { color: #ffffff; border-color: #7000ff; }
+
+        /* Управление видимостью языков */
+        .lang-en { display: none; }
+        body.en-mode .lang-ru { display: none; }
+        body.en-mode .lang-en { display: block; }
+        body.en-mode span.lang-en, body.en-mode strong.lang-en, body.en-mode i.lang-en { display: inline; }
+
+        .slide-container {
+            background-color: #000000; border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            display: flex; flex-direction: column; min-height: 750px; width: 100%; max-width: 1280px;
+            padding: 60px; position: relative; overflow: hidden; border: 1px solid #1e293b;
+        }
+        .slide-container::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(112, 0, 255, 0.08), transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(0, 242, 255, 0.08), transparent 50%);
+            z-index: 0;
+        }
+        .slide-container::after {
+            content: ''; position: absolute; bottom: 40px; left: 60px; right: 60px; height: 1px;
+            background: linear-gradient(90deg, transparent, #334155, transparent); z-index: 0;
+        }
+        .slide-container > * { position: relative; z-index: 1; }
+
+        h1, h2, h3, .slide-title { font-family: 'Orbitron', sans-serif; color: #ffffff; text-transform: uppercase; letter-spacing: 2px; }
+        h1 { font-size: 50px; line-height: 1.2; margin-bottom: 20px; text-align: center; }
+        .slide-title { font-size: 32px; margin-bottom: 35px; width: 100%; text-align: left; border-left: 4px solid #00f2ff; padding-left: 15px; }
+        .slide-title span { color: #00f2ff; }
+
+        p, li, td, th { font-size: 18px; line-height: 1.6; color: #cbd5e1; }
+        strong { color: #00f2ff; }
+
+        .content-area { display: flex; flex-direction: column; flex-grow: 1; width: 100%; justify-content: center; }
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; }
+        .three-column { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 25px; width: 100%; }
+        
+        .tile { background: rgba(15, 23, 42, 0.6); border: 1px solid #1e293b; padding: 35px; border-radius: 16px; backdrop-filter: blur(10px); }
+        .tile h3 { color: #00f2ff; margin-bottom: 20px; font-size: 21px; }
+        .tile ul { padding-left: 20px; }
+        .tile li { margin-bottom: 12px; }
+
+        .stat-tile { display: flex; gap: 25px; align-items: center; }
+        .table-wrapper { width: 100%; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 800px; }
+        th { background: #1e293b; color: #00f2ff; text-align: left; padding: 16px; font-family: 'Orbitron', sans-serif; font-size: 13px; letter-spacing: 1px; }
+        td { padding: 14px 16px; border-bottom: 1px solid #1e293b; font-size: 16px; }
+        tr:hover { background: rgba(0, 242, 255, 0.04); }
+        .highlight-row { background: rgba(0, 242, 255, 0.06); border: 1px solid #00f2ff !important; }
+
+        .doughnut-container { display: flex; align-items: center; justify-content: center; gap: 60px; width: 100%; }
+        .doughnut {
+            width: 260px; height: 260px; border-radius: 50%;
+            background: conic-gradient(#00f2ff 0% 40%, #7000ff 40% 60%, #334155 60% 100%);
+            position: relative; box-shadow: 0 0 30px rgba(0, 242, 255, 0.2); flex-shrink: 0;
+        }
+        .doughnut::after {
+            content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 160px; height: 160px; background: #000; border-radius: 50%;
+        }
+        .legend { list-style: none; }
+        .legend li { display: flex; align-items: center; margin-bottom: 20px; }
+        .dot { width: 18px; height: 18px; border-radius: 4px; margin-right: 20px; flex-shrink: 0; }
+
+        .chart-container { width: 100%; height: 320px; display: flex; align-items: flex-end; gap: 20px; padding: 20px 40px 0 40px; }
+        .bar { flex: 1; position: relative; border-radius: 6px 6px 0 0; background: linear-gradient(to top, #7000ff, #00f2ff); min-height: 20px; }
+        .bar-label { position: absolute; bottom: -35px; left: 50%; transform: translateX(-50%); font-size: 14px; width: 100%; text-align: center; font-family: 'Orbitron', sans-serif; }
+        .bar-value { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #00f2ff; font-size: 14px; }
+
+        .timeline { display: flex; justify-content: space-between; position: relative; margin-top: 40px; width: 100%; }
+        .timeline::before { content: ''; position: absolute; top: 25px; left: 0; width: 100%; height: 2px; background: #1e293b; z-index: 0; }
+        .step { text-align: center; flex: 1; z-index: 1; padding: 0 10px; }
+        .circle {
+            width: 50px; height: 50px; border-radius: 50%; background: #000; border: 2px solid #00f2ff;
+            margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;
+            color: #00f2ff; font-weight: bold; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+        }
+        .step h3 { font-size: 16px; margin-bottom: 10px; color: #fff; }
+        .step p { font-size: 14px; color: #94a3b8; }
+
+        .number-big { font-size: 90px; font-family: 'Orbitron', sans-serif; color: #00f2ff; line-height: 1; font-weight: 700; text-shadow: 0 0 30px rgba(0, 242, 255, 0.3); }
+        .nav-hint { color: #475569; font-size: 14px; text-align: center; margin-bottom: 20px; }
+
+        /* КНОПКА СКАЧИВАНИЯ КНИГИ */
+        .cyber-btn-container { text-align: center; margin-top: 35px; }
+        .cyber-btn {
+            display: inline-flex; align-items: center; gap: 15px;
+            background: linear-gradient(135deg, #7000ff 0%, #00f2ff 100%);
+            color: #000000; font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 16px;
+            text-transform: uppercase; letter-spacing: 2px; padding: 18px 40px; border-radius: 8px;
+            text-decoration: none; box-shadow: 0 0 25px rgba(0, 242, 255, 0.4);
+            transition: all 0.3s ease; border: none; cursor: pointer;
+        }
+        .cyber-btn:hover {
+            transform: translateY(-3px); box-shadow: 0 0 35px rgba(0, 242, 255, 0.8);
+            background: linear-gradient(135deg, #00f2ff 0%, #7000ff 100%); color: #ffffff;
+        }
+        .cyber-btn i { font-size: 18px; }
+
+        /* СТИЛИ СИМУЛЯТОРА */
+        .simulator-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 20px; margin-bottom: 25px; gap: 20px; }
+        .income-counter { background: #090d16; border: 1px solid #1e295d; padding: 15px 30px; border-radius: 12px; font-family: 'Orbitron', sans-serif; text-align: right; box-shadow: 0 0 15px rgba(16, 185, 129, 0.1); min-width: 320px; }
+        .income-counter span.amount { color: #10b981; font-weight: bold; font-size: 32px; letter-spacing: 1px; text-shadow: 0 0 10px rgba(16, 185, 129, 0.4); display: block; }
+        .lifestyle-badge { font-family: 'Urbanist', sans-serif; font-size: 13px; color: #00f2ff; text-transform: uppercase; margin-top: 5px; display: inline-block; background: rgba(0, 242, 255, 0.1); padding: 2px 8px; border-radius: 4px; }
+        
+        .simulator-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+        .calculator-controls { display: flex; flex-direction: column; gap: 20px; }
+        .control-group { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+        .control-group label { font-family: 'Orbitron', sans-serif; font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; display: flex; justify-content: space-between; }
+        .control-group label span.highlight { color: #00f2ff; text-transform: none; font-family: 'Urbanist', sans-serif; font-size: 12px; }
+        
+        .cyber-select { 
+            background: #05070f; border: 1px solid #1e295d; color: #ffffff; padding: 14px; border-radius: 8px; 
+            font-family: 'Orbitron', sans-serif; font-size: 14px; outline: none; transition: all 0.3s ease; width: 100%; cursor: pointer;
+        }
+        .cyber-select:focus { border-color: #00f2ff; box-shadow: 0 0 10px rgba(0, 242, 255, 0.2); }
+        
+        .range-container { display: flex; align-items: center; gap: 15px; }
+        .cyber-range { flex-grow: 1; accent-color: #00f2ff; cursor: pointer; }
+        .range-val { font-family: 'Orbitron', sans-serif; color: #00f2ff; font-weight: bold; font-size: 18px; min-width: 35px; text-align: right; }
+
+        /* SVG-ДИСПЛЕЙ «ЦВЕТОК ЖИЗНИ» */
+        .svg-display {
+            background: #05070f; border: 1px solid #1e295d; border-radius: 16px; padding: 20px;
+            display: flex; justify-content: center; align-items: center; min-height: 340px; position: relative; overflow: hidden;
+        }
+        .svg-display::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(to right, transparent, #00f2ff, transparent);
+            animation: scan-line 4s infinite linear; opacity: 0.2;
+        }
+        @keyframes scan-line { 0% { top: 0%; } 50% { top: 100%; } 100% { top: 0%; } }
+        
+        .fol-pulse { animation: fol-pulse-anim 4s infinite ease-in-out; transform-origin: center; }
+        @keyframes fol-pulse-anim { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.01); opacity: 1; } }
+
+        .terminal-log-box {
+            background: #020408; border: 1px solid #1e295d; border-radius: 10px;
+            padding: 12px 18px; font-family: monospace; font-size: 12px; color: #10b981;
+            margin-top: 20px; height: 110px; overflow-y: hidden; text-align: left;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+        }
+        .log-line { margin: 4px 0; }
+        .log-line span { color: #666; margin-right: 8px; }
+        .log-line.system { color: #00f2ff; }
+
+        /* СТИЛИ МОДАЛЬНОГО ОКНА ПРИЁМА EMAIL */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
+            z-index: 1000; display: none; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-window {
+            background: #050711; border: 1px solid #1e295d; border-radius: 16px;
+            padding: 40px; width: 90%; max-width: 450px; position: relative;
+            box-shadow: 0 10px 40px rgba(0, 242, 255, 0.2);
+            transform: scale(0.9); transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-window { transform: scale(1); }
+        .modal-close {
+            position: absolute; top: 15px; right: 20px; background: none; border: none;
+            color: #475569; font-size: 24px; cursor: pointer; transition: color 0.2s;
+        }
+        .modal-close:hover { color: #fff; }
+        .modal-header { font-family: 'Orbitron', sans-serif; font-size: 18px; color: #fff; text-transform: uppercase; margin-bottom: 10px; }
+        .modal-desc { font-size: 14px; color: #94a3b8; margin-bottom: 25px; line-height: 1.5; }
+        .cyber-input {
+            width: 100%; background: #020408; border: 1px solid #1e295d; padding: 14px;
+            border-radius: 8px; color: #fff; font-family: sans-serif; font-size: 15px;
+            outline: none; margin-bottom: 20px; transition: border-color 0.3s;
+        }
+        .cyber-input:focus { border-color: #00f2ff; }
+        .submit-btn { width: 100%; justify-content: center; }
+
+        /* АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ */
+        @media (max-width: 1024px) {
+            body { padding: 20px 10px; gap: 25px; }
+            .lang-control-panel { top: 10px; right: 10px; }
+            .slide-container { min-height: auto; padding: 40px 20px; }
+            h1 { font-size: 34px; }
+            .slide-title { font-size: 24px; text-align: center; border-left: none; padding-left: 0; }
+            .two-column, .three-column { grid-template-columns: 1fr; gap: 20px; }
+            .tile { padding: 25px; text-align: center; }
+            .stat-tile { flex-direction: column; text-align: center; }
+            .number-big { font-size: 70px; }
+            .simulator-header { flex-direction: column; text-align: center; }
+            .simulator-grid { grid-template-columns: 1fr; }
+            .doughnut-container { flex-direction: column; gap: 30px; }
+            .chart-container { gap: 10px; padding: 20px 0 0 0; }
+            .timeline { flex-direction: column; gap: 30px; }
+            .timeline::before { display: none; }
+        }
+    </style>
+</head>
+<body class="en-mode">
+
+    <div class="lang-control-panel">
+        <button class="lang-btn" id="ru-btn">RU</button>
+        <button class="lang-btn active" id="en-btn">EN</button>
+    </div>
+
+    <div class="nav-hint">
+        <span class="lang-ru">CRL Network Коммерческий департамент • Переход из R&D Laboratory (2026)</span>
+        <span class="lang-en">CRL Network Commercial Department • Transition from R&D Laboratory (2026)</span>
+    </div>
+
+    <div class="slide-container" id="slide1">
+        <div class="content-area" style="text-align: center; align-items: center;">
+            <h1 style="letter-spacing: 4px;">
+                <span class="lang-ru">CRL NETWORK<br><span style="color: #00f2ff;">МИНЕРАЛ КОВАЛЕВА</span></span>
+                <span class="lang-en">CRL NETWORK<br><span style="color: #00f2ff;">KOVALEV MINERAL</span></span>
+            </h1>
+            <p style="font-size: 20px; font-family: 'Orbitron', sans-serif; letter-spacing: 4px; color: #94a3b8; margin-top: 10px;">
+                <span class="lang-ru">Природный биомодулятор для оптимизации жизненных ресурсов</span>
+                <span class="lang-en">Natural biomodulator for life resource optimization</span>
+            </p>
+            <div style="height: 2px; width: 150px; background: #00f2ff; margin: 30px 0;"></div>
+            <p style="max-width: 950px; color: #cbd5e1; font-size: 19px; line-height: 1.8; text-align: center;">
+                <span class="lang-ru">Эта страница — official коммерческий шлюз научно-исследовательской лаборатории. Мы не предлагаем абстрактные IT-лицензии или виртуальные продукты. Каждый программный модуль CRL физически обеспечен партией <strong>Минерала Ковалёва</strong>. Это высокотехнологичный комплекс органических соединений, который системно оптимизирует биохимию человеческого организма. Восстанавливая клеточную архитектуру, он повышает <strong>нейропластичность головного мозга, объем памяти и общую стрессоустойчивость</strong>. Физически сильное, когнитивно эффективное тело становится идеальным фундаментом для построения масштабного бизнеса в сети CRL.</span>
+                <span class="lang-en">This page is the official commercial gateway of the research laboratory. We do not offer abstract IT licenses or virtual products. Each CRL software module is physically backed by a batch of the <strong>Kovalev Mineral</strong>. This is a high-tech complex of organic compounds that systematically optimizes human biochemistry. By restoring cellular architecture, it increases <strong>brain neuroplasticity, memory capacity, and overall stress resilience</strong>. A physically strong, cognitively efficient body becomes the ideal foundation for building a large-scale business within the CRL network.</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide2_science">
+        <h2 class="slide-title">
+            <span class="lang-ru">Научный Фундамент: <span>3 стадии клеточной модуляции</span></span>
+            <span class="lang-en">Scientific Foundation: <span>3 stages of cellular modulation</span></span>
+        </h2>
+        <div class="content-area">
+            <p style="font-size: 18px; margin-bottom: 30px; text-align: left; max-width: 950px; color: #94a3b8;">
+                <span class="lang-ru">С точки зрения молекулярной биологии, человеческий организм — это открытая термодинамическая система. Минерал Ковалёва выступает в роли <strong>органического стабилизатора</strong>, снижающего системную энтропию (хаос и износ) на уровне тканей.</span>
+                <span class="lang-en">From the perspective of molecular biology, the human body is an open thermodynamic system. Kovalev Mineral acts as an <strong>organic stabilizer</strong>, reducing systemic entropy (chaos and wear) at the tissue level.</span>
+            </p>
+            <div class="three-column">
+                <div class="tile" style="border-top: 4px solid #00f2ff;">
+                    <div style="font-size: 32px; color: #00f2ff; margin-bottom: 15px;"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3>
+                        <span class="lang-ru">Стадия 1: Митохондриальное очищение</span>
+                        <span class="lang-en">Stage 1: Mitochondrial Cleansing</span>
+                    </h3>
+                    <p style="font-size: 15px; color: #cbd5e1; margin: 0;">
+                        <span class="lang-ru">Происходит глубокая детоксикация межклеточного пространства и снижение оксидативного стресса. Минерал катализирует утилизацию поврежденных клеточных структур. Биосистема высвобождает колоссальный объем АТФ (чистой энергии), который ранее расходовался на компенсацию воспалительных процессов.</span>
+                        <span class="lang-en">Deep detoxification of the extracellular space and reduction of oxidative stress take place. The mineral catalyzes the elimination of damaged cellular structures. The biosystem releases a colossal amount of ATP (pure energy) previously spent on compensating for inflammatory processes.</span>
+                    </p>
+                </div>
+                <div class="tile" style="border-top: 4px solid #7000ff;">
+                    <div style="font-size: 32px; color: #7000ff; margin-bottom: 15px;"><i class="fa-solid fa-wave-square"></i></div>
+                    <h3>
+                        <span class="lang-ru">Стадия 2: Нейрогуморальный баланс</span>
+                        <span class="lang-en">Stage 2: Neurohumoral Balance</span>
+                    </h3>
+                    <p style="font-size: 15px; color: #cbd5e1; margin: 0;">
+                        <span class="lang-ru">Компоненты минерала оптимизируют синаптическую передачу и стабилизируют выработку нейромедиаторов. Наблюдается выравнивание электрической активности полушарий (когерентность ритмов). Психика переходит в режим высокой адаптивности: исчезает синдром хронической усталости, кратно возрастает скорость принятия решений.</span>
+                        <span class="lang-en">The components of the mineral optimize synaptic transmission and stabilize the production of neurotransmitters. An alignment of hemispheric electrical activity (rhythm coherence) is observed. The psyche shifts into a high-adaptability mode: chronic fatigue syndrome disappears, and decision-making speed scales multi-fold.</span>
+                    </p>
+                </div>
+                <div class="tile" style="border-top: 4px solid #10b981;">
+                    <div style="font-size: 32px; color: #10b981; margin-bottom: 15px;"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>
+                        <span class="lang-ru">Стадия 3: Пиковый когнитивный ресурс</span>
+                        <span class="lang-en">Stage 3: Peak Cognitive Resource</span>
+                    </h3>
+                    <p style="font-size: 15px; color: #cbd5e1; margin: 0;">
+                        <span class="lang-ru">Окончательный выход организма на плато максимальной продуктивности. Повышается концентрация внимания, улучшается интегративное мышление (способность видеть сложные системные взаимосвязи). Человек выходит из режима biological «выживания» в режим осознанного проектирования своих бизнес-результатов.</span>
+                        <span class="lang-en">The body finalizes its entry onto a plateau of maximum productivity. Focus concentration increases, and integrative thinking improves (the ability to see complex systemic connections). A person exits biological "survival" mode and enters a state of consciously engineering business outcomes.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide2">
+        <h2 class="slide-title">
+            <span class="lang-ru">Наукоемкий продукт против <span>классического МЛМ</span></span>
+            <span class="lang-en">Science-Intensive Product vs <span>Classic MLM</span></span>
+        </h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="tile" style="border-color: rgba(239, 68, 68, 0.4);">
+                    <h3 style="color: #ef4444;"><i class="fa-solid fa-pills" style="margin-right: 10px;"></i>
+                        <span class="lang-ru">Устаревший Wellness-рынок</span>
+                        <span class="lang-en">Outdated Wellness Market</span>
+                    </h3>
+                    <ul style="list-style-type: none; padding-left: 0;">
+                        <li style="margin-bottom: 15px;"><i class="fa-solid fa-xmark" style="color: #ef4444; margin-right: 10px;"></i> <strong><span class="lang-ru">Шаблонные формулы:</span><span class="lang-en">Generic Formulas:</span></strong> <span class="lang-ru">Обычные витаминные комплексы со слабой биодоступностью, представленные в каждом ритейле.</span><span class="lang-en">Basic vitamin complexes with poor bioavailability, available at any retail store.</span></li>
+                        <li style="margin-bottom: 15px;"><i class="fa-solid fa-xmark" style="color: #ef4444; margin-right: 10px;"></i> <strong><span class="lang-ru">Вынужденный профицит:</span><span class="lang-en">Forced Overstocking:</span></strong> <span class="lang-ru">Требование ежемесячных повторных закупок ради сохранения бизнес-статуса.</span><span class="lang-en">Requirement of monthly repeat purchases just to maintain business status.</span></li>
+                        <li style="margin-bottom: 15px;"><i class="fa-solid fa-xmark" style="color: #ef4444; margin-right: 10px;"></i> <strong><span class="lang-ru">Низкая маржинальность:</span><span class="lang-en">Low Margins:</span></strong> <span class="lang-ru">Огромные издержки на логистику посредников оставляют сети не более 10-15%.</span><span class="lang-en">Massive middleman logistics costs leave the network with no more than 10-15%.</span></li>
+                    </ul>
+                </div>
+                <div class="tile" style="border-color: #00f2ff; background: rgba(0, 242, 255, 0.02);">
+                    <h3 style="color: #00f2ff;"><i class="fa-solid fa-flask-vial" style="margin-right: 10px;"></i>
+                        <span class="lang-ru">Научно-технологическая платформа CRL</span>
+                        <span class="lang-en">CRL Science & Tech Platform</span>
+                    </h3>
+                    <ul style="list-style-type: none; padding-left: 0;">
+                        <li style="margin-bottom: 15px;"><i class="fa-solid fa-check" style="color: #10b981; margin-right: 10px;"></i> <strong><span class="lang-ru">Эксклюзивное правообладание:</span><span class="lang-en">Exclusive Ownership:</span></strong> <span class="lang-ru">Лабораторный Минерал Ковалёва защищен патентами и не имеет рыночных дубликатов.</span><span class="lang-en">Laboratory Kovalev Mineral is patent-protected and has no market duplicates.</span></li>
+                        <li style="margin-bottom: 15px;"><i class="fa-solid fa-check" style="color: #10b981; margin-right: 10px;"></i> <strong><span class="lang-ru">Фиксация статуса:</span><span class="lang-en">Status Freeze:</span></strong> <span class="lang-ru">Единоразовое приобретение необходимого объема продукта навсегда закрепляет место в global системе.</span><span class="lang-en">A one-time acquisition of the required product volume locks your place in the global system forever.</span></li>
+                        <li style="margin-bottom: 15px;"><i class="fa-solid fa-check" style="color: #10b981; margin-right: 10px;"></i> <strong><span class="lang-ru">Прямая IT-дистрибуция:</span><span class="lang-en">Direct IT Distribution:</span></strong> <span class="lang-ru">Отсутствие посреднических цепочек позволяет направлять 60% бюджета обратно в сеть лидерских вознаграждений.</span><span class="lang-en">Absence of middleman chains allows allocating 60% of the budget directly back into the network leadership rewards.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide3">
+        <h2 class="slide-title">
+            <span class="lang-ru">Спецификация Модулей: <span>Объем Продукта и Коммерческий Статус</span></span>
+            <span class="lang-en">Module Specification: <span>Product Volume & Commercial Status</span></span>
+        </h2>
+        <div class="content-area">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><span class="lang-ru">Программа / Модуль</span><span class="lang-en">Program / Module</span></th>
+                            <th><span class="lang-ru">Стоимость (€)</span><span class="lang-en">Cost (€)</span></th>
+                            <th><span class="lang-ru">Объем Минерала и характер воздействия на биосистему</span><span class="lang-en">Mineral Volume & Biosystem Impact Type</span></th>
+                            <th><span class="lang-ru">Бизнес-интеграция и права доступа</span><span class="lang-en">Business Integration & Access Rights</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>M1 (Initialization)</strong></td><td><strong>144 €</strong></td><td><span class="lang-ru">Стартовый курс. Первичная детоксикация и стабилизация клеточного баланса.</span><span class="lang-en">Starter course. Primary detoxification and cellular balance stabilization.</span></td><td><span class="lang-ru">Начальный уровень доступа</span><span class="lang-en">Initial entry access level</span></td></tr>
+                        <tr><td><strong>M2 (Induction)</strong></td><td><strong>233 €</strong></td><td><span class="lang-ru">Корректирующий курс. Снижение уровня оксидативного стресса.</span><span class="lang-en">Corrective course. Reduction of oxidative stress levels.</span></td><td><span class="lang-ru">Клиент-Партнер</span><span class="lang-en">Client-Partner</span></td></tr>
+                        <tr><td><strong>M3 (Generation)</strong></td><td><strong>377 €</strong></td><td><span class="lang-ru">Интенсивный курс биорегуляции. Повышение выносливости митохондрий.</span><span class="lang-en">Intensive bioregulation course. Increasing mitochondrial endurance.</span></td><td><span class="lang-ru">Активный дистрибьютор</span><span class="lang-en">Active Distributor</span></td></tr>
+                        <tr><td><strong>M4 (Synchronization)</strong></td><td><strong>610 €</strong></td><td><span class="lang-ru">Статус <strong>Оператора системы</strong>. Существенное повышение когнитивных функций.</span><span class="lang-en">Status of <strong>System Operator</strong>. Significant cognitive function enhancement.</span></td><td><span class="lang-ru">Базовый лидерский статус</span><span class="lang-en">Base Leadership Status</span></td></tr>
+                        <tr><td><strong>M5 (Coherence)</strong></td><td><strong>987 €</strong></td><td><span class="lang-ru">Полный курс нейромодуляции. Глубокое восстановление адаптационного ресурса.</span><span class="lang-en">Full neuromodulation course. Deep recovery of adaptive resources.</span></td><td><span class="lang-ru">Управляющий статус</span><span class="lang-en">Manager Status</span></td></tr>
+                        
+                        <tr class="highlight-row">
+                            <td><strong>M6 (Stream Resonance)</strong></td>
+                            <td><strong style="color: #00f2ff; font-size: 18px;">1 569 €</strong></td>
+                            <td><strong><span class="lang-ru">Максимальный сет профессионального уровня</span><span class="lang-en">Maximum professional level set</span></strong>. <span class="lang-ru">Полная перестройка метаболических цепочек, кратное увеличение фокуса.</span><span class="lang-en">Complete reconfiguration of metabolic pathways, multi-fold focus expansion.</span></td>
+                            <td><strong style="color: #00f2ff;"><i class="fa-solid fa-handshake"></i> <span class="lang-ru">Профессиональное сотрудничество и со-управление</span><span class="lang-en">Professional Co-management & Cooperation</span></strong></td>
+                        </tr>
+
+                        <tr><td><strong>M7 (Resonant Core)</strong></td><td><strong>2 565 €</strong></td><td><span class="lang-ru">Представительский объем продукта. Системное поддержание высокого тонуса.</span><span class="lang-en">Representative product volume. Systematic maintenance of high vital tone.</span></td><td><span class="lang-ru">Премиум-партнер</span><span class="lang-en">Premium Partner</span></td></tr>
+                        <tr><td><strong>M8 (Network Architect)</strong></td><td><strong>4 800 €</strong></td><td><span class="lang-ru">Оптово-лидерский комплект. Программа для региональных хабов.</span><span class="lang-en">Wholesale-leadership kit. Program designed for regional hubs.</span></td><td><span class="lang-ru">Федеральный совет</span><span class="lang-en">Federal Council</span></td></tr>
+                        <tr><td><strong>M9 (System Core)</strong></td><td><strong>6 500 €</strong></td><td><strong>Planetary Alchemy Core</strong>. <span class="lang-ru">Предельный объем минерального комплекса.</span><span class="lang-en">Ultimate volume of the mineral complex.</span></td><td><span class="lang-ru">Глобальное управление / Безлимит</span><span class="lang-en">Global Governance / Unlimited</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide4">
+        <h2 class="slide-title">
+            <span class="lang-ru">Финансовая Архитектура: <span>Безопасность Системы и Награда Сети</span></span>
+            <span class="lang-en">Financial Architecture: <span>System Safety & Network Rewards</span></span>
+        </h2>
+        <div class="content-area">
+            <div class="doughnut-container">
+                <div class="doughnut"></div>
+                <ul class="legend">
+                    <li>
+                        <div class="dot" style="background: #00f2ff;"></div> 
+                        <div>
+                            <span style="font-size: 20px; font-weight: bold; color: #fff;">
+                                <span class="lang-ru">40% — Прямое вознаграждение за дистрибуцию</span>
+                                <span class="lang-en">40% — Direct Distribution Reward</span>
+                            </span><br>
+                            <small style="color: #94a3b8;">
+                                <span class="lang-ru">Прямой реферальный бонус. Высокий процент за личную рекомендацию научно-производственного модуля.</span>
+                                <span class="lang-en">Direct referral bonus. High payout percentage for personal recommendation of a scientific production module.</span>
+                            </small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="dot" style="background: #7000ff;"></div> 
+                        <div>
+                            <span style="font-size: 20px; font-weight: bold; color: #fff;">
+                                <span class="lang-ru">20% — Масштабируемый сетевой пул (Глубина)</span>
+                                <span class="lang-en">20% — Scalable Network Pool (Depth)</span>
+                            </span><br>
+                            <small style="color: #94a3b8;">
+                                <span class="lang-ru">Формирование резидуального пассивного дохода со всей глубины и товарооборота вашей структуры.</span>
+                                <span class="lang-en">Formation of residual passive income from the entire depth and volume turnover of your structure.</span>
+                            </small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="dot" style="background: #334155;"></div> 
+                        <div>
+                            <span style="font-size: 20px; font-weight: bold; color: #fff;">
+                                <span class="lang-ru">40% — Лабораторный R&D фонд, Производство и Мировая Экспансия</span>
+                                <span class="lang-en">40% — Laboratory R&D Fund, Production & Global Expansion</span>
+                            </span><br>
+                            <small style="color: #94a3b8;">
+                                <span class="lang-ru">Обеспечение financial-брони компании: научные изыскания, логистика, IT-платформа, юридический комплаенс и промо-пулы лидеров.</span>
+                                <span class="lang-en">Providing financial armor for the company: scientific research, logistics, IT platform, legal compliance, and leadership promotional pools.</span>
+                            </small>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide5">
+        <h2 class="slide-title">
+            <span class="lang-ru">Твердый продукт — <span>основа органического роста сети</span></span>
+            <span class="lang-en">Solid Product — <span>The Basis of Organic Network Growth</span></span>
+        </h2>
+        <div class="content-area">
+            <div class="two-column" style="align-items: center;">
+                <div style="text-align: left;">
+                    <p style="font-size: 18px; margin-bottom: 25px;">
+                        <span class="lang-ru">Why партнерская сеть CRL демонстрирует высокую жизнеспособность?</span>
+                        <span class="lang-en">Why does the CRL partner network demonstrate high viability?</span>
+                    </p>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 15px; display: flex; align-items: flex-start;">
+                            <i class="fa-solid fa-chart-line" style="color: #00f2ff; margin-right: 15px; margin-top: 5px;"></i>
+                            <div>
+                                <span class="lang-ru"><strong>Объективный biological отклик:</strong> Клиенты фиксируют измеримые изменения (улучшение сна, концентрации, физического тонуса) в первые 3-4 недели. Продукты, имеющие доказанную ценность, продают себя сами через рекомендации.</span>
+                                <span class="lang-en"><strong>Objective biological response:</strong> Clients log measurable changes (improved sleep, focus, physical tone) within the first 3-4 weeks. Products with proven value naturally sell themselves through organic recommendations.</span>
+                            </div>
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; align-items: flex-start;">
+                            <i class="fa-solid fa-shield" style="color: #00f2ff; margin-right: 15px; margin-top: 5px;"></i>
+                            <div>
+                                <span class="lang-ru"><strong>Инвестиционная безопасность:</strong> Пожизненное сохранение наработанных позиций в структуре. Отсутствие давления со стороны компании минимизирует «выгорание» лидеров и создает экологичную деловую среду.</span>
+                                <span class="lang-en"><strong>Investment Safety:</strong> Lifetime lock-in of structural positions. Absence of corporate pressure minimizes leader burnout and maintains an eco-friendly business ecosystem.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tile" style="background: #0f172a; border-style: dashed; border-color: #334155; text-align: center; padding: 35px;">
+                    <i class="fa-solid fa-microscope" style="font-size: 50px; color: #00f2ff; margin-bottom: 15px;"></i>
+                    <h3>
+                        <span class="lang-ru">Конвергенция науки и децентрализованного капитала</span>
+                        <span class="lang-en">Convergence of Science & Decentralized Capital</span>
+                    </h3>
+                    <p style="font-size: 16px; color: #94a3b8;">
+                        <span class="lang-ru">CRL Network переводит дистрибуцию сложной, элитарной биотехнологии на рельсы эффективного сетевого маркетинга, делая передовые разработки лаборатории доступными каждому предпринимателю.</span>
+                        <span class="lang-en">CRL Network ports the distribution of complex, elite biotechnology onto the tracks of highly efficient affiliate marketing, making cutting-edge lab developments available to every entrepreneur.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide_crm">
+        <h2 class="slide-title">
+            <span class="lang-ru">Умная CRM-Экосистема: <span>Автоматизация дупликации и LTV</span></span>
+            <span class="lang-en">Smart CRM Ecosystem: <span>Automation of Duplication & LTV</span></span>
+        </h2>
+        <div class="content-area">
+            <p style="font-size: 18px; margin-bottom: 35px; color: #94a3b8; max-width: 950px;">
+                <span class="lang-ru">Переход из научной лаборатории на коммерческую страницу полностью автоматизирован. Встроенная CRM-система CRL берет на себя весь рутинный менеджмент, превращая построение партнерской сети в прозрачный инженерный процесс.</span>
+                <span class="lang-en">The transition from scientific laboratory to commercial space is fully automated. The built-in CRL CRM handles all routine management, turning affiliate network building into a crystal-clear engineering process.</span>
+            </p>
+            <div class="three-column">
+                <div class="tile" style="border-left: 3px solid #00f2ff;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                        <span style="background: rgba(0, 242, 255, 0.1); color: #00f2ff; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px;"><i class="fa-solid fa-filter"></i></span>
+                        <h3 style="margin: 0; font-size: 18px; color: #fff;">
+                            <span class="lang-ru">Сквозной Lab Gateway</span>
+                            <span class="lang-en">End-to-End Lab Gateway</span>
+                        </h3>
+                    </div>
+                    <p style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">
+                        <span class="lang-ru">Каждый потенциальный партнер или инвестор, приходящий по ссылке из научной лаборатории, мгновенно оцифровывается CRM. Система жестко закрепляет его в вашей первой линии, исключая потерю трафика и гарантируя получение <strong>40% прямого бонуса</strong>.</span>
+                        <span class="lang-en">Every prospective partner or investor coming from the research lab link is instantly digitalized by CRM. The system hardwires them into your front line, eliminating traffic loss and securing your <strong>40% direct bonus</strong>.</span>
+                    </p>
+                </div>
+                <div class="tile" style="border-left: 3px solid #7000ff;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                        <span style="background: rgba(112, 0, 255, 0.1); color: #7000ff; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px;"><i class="fa-solid fa-clock-rotate-left"></i></span>
+                        <h3 style="margin: 0; font-size: 18px; color: #fff;">
+                            <span class="lang-ru">Контроль Био-циклов (LTV)</span>
+                            <span class="lang-en">Bio-Cycle Monitoring (LTV)</span>
+                        </h3>
+                    </div>
+                    <p style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">
+                        <span class="lang-ru">Умные алгоритмы знают длительность курсов Минерала Ковалёва. CRM автоматически мониторит циклы потребления продукта вашими клиентами и напоминает о своевременном обновлении модулей, создавая **стабильный пассивный оборот**.</span>
+                        <span class="lang-en">Smart algorithms track Kovalev Mineral batch runtimes. The CRM automatically monitors consumption cycles and triggers renewal alerts, forging a **highly stable passive product turnover**.</span>
+                    </p>
+                </div>
+                <div class="tile" style="border-left: 3px solid #10b981;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                        <span style="background: rgba(16, 185, 129, 0.1); color: #10b981; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px;"><i class="fa-solid fa-diagram-next"></i></span>
+                        <h3 style="margin: 0; font-size: 18px; color: #fff;">
+                            <span class="lang-ru">Глубинная аналитика</span>
+                            <span class="lang-en">Deep Architecture Analytics</span>
+                        </h3>
+                    </div>
+                    <p style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">
+                        <span class="lang-ru">Полное визуальное дерево вашей структуры вплоть до 9-го уровня. Вы видите сильные ветки, объемы продаж и распределение долей сетевого пула (20%) в реальном времени. Управление масштабным бизнесом происходит в один клик.</span>
+                        <span class="lang-en">Complete structural visual tree mappings up to the 9th depth tier. Real-time access to high-performing branches, volume statistics, and network pool (20%) allocation metrics. Manage a macro-enterprise in one click.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide6">
+        <h2 class="slide-title">
+            <span class="lang-ru">Математическая модель: <span>Симуляция бизнес-результата</span></span>
+            <span class="lang-en">Mathematical Model: <span>Business Revenue Simulation</span></span>
+        </h2>
+        <div class="content-area">
+            
+            <div class="simulator-header">
+                <div>
+                    <p style="margin: 0; font-size: 14px; color: #94a3b8; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">
+                        <span class="lang-ru">Параметры интеграции научного продукта в структуру</span>
+                        <span class="lang-en">Integration parameters of scientific product into architecture</span>
+                    </p>
+                </div>
+                <div class="income-counter">
+                    <span style="font-size: 11px; color: #94a3b8; font-family: 'Urbanist', sans-serif; text-transform: uppercase; display: block; margin-bottom: 4px;">
+                        <span class="lang-ru">Финансовый result партнера:</span>
+                        <span class="lang-en">Partner's financial outcome:</span>
+                    </span>
+                    <span class="amount" id="income-display">€0</span>
+                    <span class="lifestyle-badge" id="lifestyle-text">Calculations...</span>
+                </div>
+            </div>
+
+            <div class="simulator-grid">
+                <div class="tile" style="background: rgba(9, 13, 22, 0.8); display: flex; flex-direction: column; gap: 15px;">
+                    <div class="calculator-controls">
+                        <div class="control-group">
+                            <label><i class="fa-solid fa-flask"></i> 
+                                <span class="lang-ru">Выберите класс закупаемого продукта:</span>
+                                <span class="lang-en">Select purchased product class:</span>
+                            </label>
+                            <select id="module-select" class="cyber-select">
+                                <option value="144" data-name="M1">M1 — Starter bioregulation course (€144)</option>
+                                <option value="233" data-name="M2">M2 — Basic corrective course (€233)</option>
+                                <option value="377" data-name="M3">M3 — Mitochondrial energy supply course (€377)</option>
+                                <option value="610" data-name="M4">M4 — "Operator" Module: Neurocognitive balance (€610)</option>
+                                <option value="987" data-name="M5">M5 — System coherence course (€987)</option>
+                                <option value="1569" data-name="M6" selected>M6 — Professional collaboration level (€1,569)</option>
+                                <option value="2565" data-name="M7">M7 — "Resonant Core" set (€2,565)</option>
+                                <option value="4800" data-name="M8">M8 — Regional leadership volume (€4,800)</option>
+                                <option value="6500" data-name="M9">M9 — Planetary Alchemy Core (€6,500)</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label>
+                                <span><i class="fa-solid fa-user-plus"></i> <span class="lang-ru">Прямые контракты (1-я линия)</span><span class="lang-en">Direct Contracts (1st Line)</span></span>
+                                <span class="highlight"><span class="lang-ru">Прямой бонус 40%</span><span class="lang-en">Direct Bonus 40%</span></span>
+                            </label>
+                            <div class="range-container">
+                                <input type="range" id="direct-range" class="cyber-range" min="1" max="15" value="3">
+                                <span id="direct-val" class="range-val">3</span>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>
+                                <span><i class="fa-solid fa-hubspot"></i> <span class="lang-ru">Товарооборот структуры (Глубина)</span><span class="lang-en">Structural Turnover (Depth)</span></span>
+                                <span class="highlight"><span class="lang-ru">Доля из пула 20%</span><span class="lang-en">Depth Pool Share 20%</span></span>
+                            </label>
+                            <div class="range-container">
+                                <input type="range" id="resonance-range" class="cyber-range" min="0" max="150" value="15">
+                                <span id="resonance-val" class="range-val">15</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="border-top: 1px solid rgba(30, 41, 93, 0.6); padding-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; font-size: 13px; font-family: 'Orbitron', sans-serif;">
+                        <div><span class="lang-ru">Энтропия:</span><span class="lang-en">Entropy:</span> <span id="entropy-display" style="color: #10b981; font-weight: bold;">Stable</span></div>
+                        <div style="text-align: right;"><span class="lang-ru">Шлюз:</span><span class="lang-en">Gateway:</span> <span style="color: #00f2ff;">LAB_TO_NETWORK</span></div>
+                    </div>
+                </div>
+
+                <div class="svg-display" id="svg-display-container">
+                    </div>
+            </div>
+            <div class="text-left" style="width:100%;"><div class="terminal-log-box" id="terminal-log"></div></div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide7">
+        <h2 class="slide-title">
+            <span class="lang-ru">Гармонический рост <span>Капитализации Лицензий</span></span>
+            <span class="lang-en">Harmonic Scale of <span>License Capitalization</span></span>
+        </h2>
+        <div class="content-area">
+            <div class="chart-container">
+                <div class="bar" style="height: 10%;"><div class="bar-value">144€</div><div class="bar-label">M1</div></div>
+                <div class="bar" style="height: 18%;"><div class="bar-value">233€</div><div class="bar-label">M2</div></div>
+                <div class="bar" style="height: 28%;"><div class="bar-value">377€</div><div class="bar-label">M3</div></div>
+                <div class="bar" style="height: 42%;"><div class="bar-value">610€</div><div class="bar-label">M4</div></div>
+                <div class="bar" style="height: 55%;"><div class="bar-value">987€</div><div class="bar-label">M5</div></div>
+                <div class="bar" style="height: 68%; background: linear-gradient(to top, #7000ff, #00f2ff, #fff); box-shadow: 0 0 20px #00f2ff;"><div class="bar-value" style="color: #fff; font-weight: 700;">1569€</div><div class="bar-label" style="color: #00f2ff; font-weight: bold;">M6 ★</div></div>
+                <div class="bar" style="height: 78%;"><div class="bar-value">2565€</div><div class="bar-label">M7</div></div>
+                <div class="bar" style="height: 89%;"><div class="bar-value">4800€</div><div class="bar-label">M8</div></div>
+                <div class="bar" style="height: 100%;"><div class="bar-value">6500€</div><div class="bar-label">M9</div></div>
+            </div>
+            <p style="margin-top: 50px; text-align: center; font-style: italic; color: #94a3b8; font-size: 16px;">
+                <span class="lang-ru">Каждая ступень масштабирования пропорционально увеличивает глубину раскрытия финансовых шлюзов компании.</span>
+                <span class="lang-en">Each scaling step proportionally unlocks greater processing depth within corporate financial gateways.</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide8">
+        <h2 class="slide-title">
+            <span class="lang-ru">Стратегии развертывания бизнеса: <span>Максимизация ROI</span></span>
+            <span class="lang-en">Deployment Strategies: <span>Maximizing ROI</span></span>
+        </h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="tile" style="border-color: #7000ff; background: rgba(112, 0, 255, 0.02);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="color: #ffffff; margin: 0;"><i class="fa-solid fa-network-wired" style="color: #7000ff; margin-right: 10px;"></i> 
+                            <span class="lang-ru">Модель «Кластерного Старта»</span>
+                            <span class="lang-en">"Cluster Start" Matrix</span>
+                        </h3>
+                        <span style="background: #7000ff; color: #fff; font-size: 11px; font-family: 'Orbitron', sans-serif; padding: 3px 8px; border-radius: 4px;"><span class="lang-ru">СИНЕРГИЯ</span><span class="lang-en">SYNERGY</span></span>
+                    </div>
+                    <p style="font-size: 15px; color: #94a3b8; margin-bottom: 20px;">
+                        <span class="lang-ru">Вы приобретаете продукт на головной аккаунт и параллельно активируете два плечевых модуля в первой линии на собственные реквизиты.</span>
+                        <span class="lang-en">You secure the product on your main account while concurrently activating two shoulder modules inside your front tier using your own credentials.</span>
+                    </p>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 12px;"><i class="fa-solid fa-rotate-left" style="color: #7000ff; margin-right: 10px;"></i> <strong><span class="lang-ru">Частичная самоокупаемость:</span><span class="lang-en">Partial Payback:</span></strong> <span class="lang-ru">40% от стоимости двух нижних модулей моментально возвращаются на ваш баланс.</span><span class="lang-en">40% of the cost allocated to the two lower modules is instantly routed back to your balance.</span></li>
+                        <li style="margin-bottom: 12px;"><i class="fa-solid fa-down-left-and-up-right-to-center" style="color: #7000ff; margin-right: 10px;"></i> <strong><span class="lang-ru">Перекрестное распределение:</span><span class="lang-en">Cross-Distribution:</span></strong> <span class="lang-ru">Развивая сеть под нижними узлами, вы одновременно аккумулируете прямые бонусы на плечевые аккаунты и пассивный оборот (20%) на головной.</span><span class="lang-en">Expanding the structure beneath lower nodes lets you store direct bonuses on wing units and passive turnover (20%) on the hub.</span></li>
+                        <li style="margin-bottom: 12px;"><i class="fa-solid fa-box-tissue" style="color: #7000ff; margin-right: 10px;"></i> <strong><span class="lang-ru">Ресурсный резерв:</span><span class="lang-en">Resource Reserve:</span></strong> <span class="lang-ru">Обеспечивает необходимый объем Минерала для прохождения полного системного курса всей семьей.</span><span class="lang-en">Provides the exact volume of Mineral required to cycle a full systematic optimization course for an entire family.</span></li>
+                    </ul>
+                </div>
+                
+                <div class="tile" style="border-color: #00f2ff; background: rgba(0, 242, 255, 0.02);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="color: #ffffff; margin: 0;"><i class="fa-solid fa-chart-line" style="color: #00f2ff; margin-right: 10px;"></i> 
+                            <span class="lang-ru">Модель «Бизнес-Дупликации (M6)»</span>
+                            <span class="lang-en">"Business Duplication (M6)"</span>
+                        </h3>
+                        <span style="background: #00f2ff; color: #000; font-size: 11px; font-family: 'Orbitron', sans-serif; padding: 3px 8px; border-radius: 4px; font-weight: bold;"><span class="lang-ru">ПРОФЕССИОНАЛ</span><span class="lang-en">PRO ENTRY</span></span>
+                    </div>
+                    <p style="font-size: 15px; color: #94a3b8; margin-bottom: 20px;">
+                        <span class="lang-ru">Рациональная стратегия для инвесторов и топ-менеджеров, нацеленных на оперативный выход в операционную прибыль.</span>
+                        <span class="lang-en">Rational blueprint built for investors and senior managers aimed at breaking even into operational profit rapidly.</span>
+                    </p>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 12px;"><i class="fa-solid fa-graduation-cap" style="color: #00f2ff; margin-right: 10px;"></i> <strong><span class="lang-ru">Вход на уровень М6 (€1 569):</span><span class="lang-en">M6 Threshold Entry (€1,569):</span></strong> <span class="lang-ru">Получение максимального личного набора Минерала и статуса официального партнера сотрудничества.</span><span class="lang-en">Acquisition of maximum personal Mineral layout and formal cooperation partner status.</span></li>
+                        <li style="margin-bottom: 12px;"><i class="fa-solid fa-user-group" style="color: #00f2ff; margin-right: 10px;"></i> <strong><span class="lang-ru">Фокус на 4 интеграции:</span><span class="lang-en">Targeting 4 Integrations:</span></strong> <span class="lang-ru">Привлечение четырех партнеров аналогичного уровня в свое деловое окружение.</span><span class="lang-en">Integrating four high-profile partners of identical tier within your corporate circle.</span></li>
+                        <li style="margin-bottom: 12px;"><i class="fa-solid fa-scale-balanced" style="color: #00f2ff; margin-right: 10px;"></i> <strong><span class="lang-ru">Экономический результат:</span><span class="lang-en">Economic Payoff:</span></strong> <span class="lang-ru">Суммарный доход составляет €2 510. Первоначальные вложения окуплены, сформирован надежный фундамент долгосрочной бизнес-структуры.</span><span class="lang-en">Total revenue reaches €2,510. Core capital expenditures recovered, forging a solid foundation for macro-structure growth.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide9">
+        <h2 class="slide-title">
+            <span class="lang-ru">Дорожная карта: <span>От биотехнологий к финансовой свободе</span></span>
+            <span class="lang-en">Roadmap: <span>From Biotech to Financial Sovereignty</span></span>
+        </h2>
+        <div class="content-area">
+            <div class="timeline">
+                <div class="step">
+                    <div class="circle">1</div>
+                    <h3><span class="lang-ru">Физиологический запуск</span><span class="lang-en">Physiological Launch</span></h3>
+                    <p>
+                        <span class="lang-ru">Приобретение модуля (рекомендуемый старт — М6 для прямого перенаправления из лаборатории) и начало системного курсового приема Минерала.</span>
+                        <span class="lang-en">Module acquisition (M6 recommended for direct lab gateway routing) and initializing system-wide curated intake of the Mineral.</span>
+                    </p>
+                </div>
+                <div class="step">
+                    <div class="circle">2</div>
+                    <h3><span class="lang-ru">Формирование ядра</span><span class="lang-en">Core Formation</span></h3>
+                    <p>
+                        <span class="lang-ru">Параллельно с получением первых результатов по здоровью и ясности ума, вы подключаете 3-4 ключевых бизнес-партнеров в первую линию.</span>
+                        <span class="lang-en">In parallel with capturing primary health and cognitive focus milestones, you integrate 3-4 key structural partners into your front tier.</span>
+                    </p>
+                </div>
+                <div class="step">
+                    <div class="circle">3</div>
+                    <h3><span class="lang-ru">Сетевой резонанс</span><span class="lang-en">Network Resonance</span></h3>
+                    <p>
+                        <span class="lang-ru">Запуск процессов дупликации. Ваша команда масштабирует объемы заказов Минерала, обеспечивая вам стабильный доход из 20% пула компании.</span>
+                        <span class="lang-en">Triggering duplication matrices. Your corporate branch scales Mineral order volumes, maintaining fixed high yields from the 20% corporate pool.</span>
+                    </p>
+                </div>
+                <div class="step">
+                    <div class="circle">4</div>
+                    <h3><span class="lang-ru">Высшая интеграция</span><span class="lang-en">Ultimate Integration</span></h3>
+                    <p>
+                        <span class="lang-ru">Переход на флагманский статус М9. Получение неограниченных коммерческих преференций и максимального пакета влияния в экосистеме CRL.</span>
+                        <span class="lang-en">Transitioning onto flagship M9 status. Capturing infinite commercial privileges and maximum weight vector within the CRL ecosystem.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide_dsot_compliance">
+        <h2 class="slide-title">
+            <span class="lang-ru">Децентрализованный комплаенс: <span>Протокол Безопасности DSOT</span></span>
+            <span class="lang-en">Decentralized Compliance: <span>DSOT Security Protocol</span></span>
+        </h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="tile" style="border-left: 4px solid #10b981;">
+                    <h3>
+                        <span class="lang-ru"><i class="fa-solid fa-gavel"></i> Юридическая суверенность</span>
+                        <span class="lang-en"><i class="fa-solid fa-gavel"></i> Legal Sovereignty</span>
+                    </h3>
+                    <p style="font-size: 15px; color: #cbd5e1;">
+                        <span class="lang-ru">Топология сети CRL функционирует вне юрисдикции классических регуляторов. Продуктовые партии Минерала оформляются как научно-исследовательские образцы биомодуляторов прямого действия. Это полностью исключает риски блокировок со стороны надзорных органов и обеспечивает стопроцентную непрерывность международных поставок.</span>
+                        <span class="lang-en">The CRL network topology operates entirely outside the domain of archaic regulators. Mineral product batches are registered as direct-action biomodulator research specimens. This perfectly neutralizes regulatory seizure vulnerabilities and ensures absolute continuity for cross-border logistics.</span>
+                    </p>
+                </div>
+                <div class="tile" style="border-left: 4px solid #7000ff;">
+                    <h3>
+                        <span class="lang-ru"><i class="fa-solid fa-network-wired"></i> Криптографическая защита узлов</span>
+                        <span class="lang-en"><i class="fa-solid fa-network-wired"></i> Cryptographic Node Protection</span>
+                    </h3>
+                    <p style="font-size: 15px; color: #cbd5e1;">
+                        <span class="lang-ru">Каждая транзакция, статус и позиция партнера шифруются с помощью сквозного децентрализованного реестра. Ваши наработанные объемы, доходы и глубина структуры принадлежат исключительно вам — их невозможно принудительно терминировать, скорректировать или аннулировать внутренним решением корпорации.</span>
+                        <span class="lang-en">Every transaction, partner status, and node location is tokenized using an immutable decentralized ledger architecture. Your accumulated metrics, yields, and structural depth belong exclusively to you — immune to arbitrary modification by internal corporate decision.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide10">
+        <h2 class="slide-title">
+            <span class="lang-ru">Время эффективных инвестиций <span>в себя и свой бизнес</span></span>
+            <span class="lang-en">Time for Efficient Investment <span>in Yourself & Your Enterprise</span></span>
+        </h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="tile stat-tile">
+                    <div class="number-big">60%</div>
+                    <div>
+                        <h3>
+                            <span class="lang-ru">Эффективность распределения</span>
+                            <span class="lang-en">Allocation Efficiency</span>
+                        </h3>
+                        <p style="font-size: 16px;">
+                            <span class="lang-ru">Мы исключили из цепочки классические розничные издержки и многоуровневую бюрократию. 60% капитала направляется непосредственно на выплаты независимым партнерам (40% direct / 20% пул).</span>
+                            <span class="lang-en">We bypassed standard retail overheads and layers of corporate red tape. 60% of liquid capital routes instantly to independent partner distribution arrays (40% direct / 20% pool).</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="tile stat-tile">
+                    <div class="number-big">40%</div>
+                    <div>
+                        <h3>
+                            <span class="lang-ru">Финансовая стабильность</span>
+                            <span class="lang-en">Financial Stability</span>
+                        </h3>
+                        <p style="font-size: 16px;">
+                            <span class="lang-ru">Оставшиеся 40% надежно удерживаются внутри системы, гарантируя бесперебойное R&D-финансирование, беспрецедентную юридическую прочность и международную логистику.</span>
+                            <span class="lang-en">The remaining 40% is firmly retained within corporate buffers, backing uninterrupted R&D asset liquidity, high legal resilience, and robust worldwide fulfillment logistics.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px; font-family: 'Orbitron', sans-serif; font-size: 20px; color: #00f2ff; letter-spacing: 2px;">
+                <span class="lang-ru">ИНИЦИИРУЙТЕ СОТРУДНИЧЕСТВО С CRL NETWORK СЕГОДНЯ</span>
+                <span class="lang-en">INITIALIZE AFFILIATION WITH CRL NETWORK TODAY</span>
+            </div>
+
+            <div class="cyber-btn-container">
+                <button class="cyber-btn" id="open-book-btn">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <span class="lang-ru">Получить развернутую книгу-инструкцию на Email</span>
+                    <span class="lang-en">Request Extended System Manual Via Email</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="book-modal">
+        <div class="modal-window">
+            <button class="modal-close" id="close-modal-btn">&times;</button>
+            <div id="modal-content-wrapper">
+                <div class="modal-header">
+                    <span class="lang-ru">Запрос документации</span>
+                    <span class="lang-en">Request Manual</span>
+                </div>
+                <p class="modal-desc">
+                    <span class="lang-ru">Введите ваш Email. Мы вышлем развернутую инструкцию на вашу почту.</span>
+                    <span class="lang-en">Enter your Email. We will dispatch the full manual to your inbox.</span>
+                </p>
+                <form id="cyber-book-form" action="https://formsubmit.co/KovalevAlchemica@proton.me" method="POST">
+                    <input type="hidden" name="_subject" value="CRL Network: Запрос коммерческой книги-инструкции">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="email" name="email" class="cyber-input" required placeholder="yourmail@domain.com">
+                    <button type="submit" class="cyber-btn submit-btn">
+                        <span class="lang-ru">Отправить запрос →</span>
+                        <span class="lang-en">Submit Request →</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer style="color: #475569; font-size: 12px; text-align: center; margin-top: 20px;">
+        &copy; 2026 Planetary Alchemy Co., Ltd. DSOT Topologies authorized.
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('ru-btn').addEventListener('click', () => setLanguage('ru'));
+            document.getElementById('en-btn').addEventListener('click', () => setLanguage('en'));
+
+            document.getElementById('module-select').addEventListener('change', calculateNetwork);
+            document.getElementById('direct-range').addEventListener('input', calculateNetwork);
+            document.getElementById('resonance-range').addEventListener('input', calculateNetwork);
+
+            const openModalBtn = document.getElementById('open-book-btn');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalOverlay = document.getElementById('book-modal');
+            const bookForm = document.getElementById('cyber-book-form');
+
+            openModalBtn.addEventListener('click', () => modalOverlay.classList.add('active'));
+            closeModalBtn.addEventListener('click', () => modalOverlay.classList.remove('active'));
+
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) modalOverlay.classList.remove('active');
+            });
+
+            bookForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const wrapper = document.getElementById('modal-content-wrapper');
+                const formData = new FormData(bookForm);
+
+                wrapper.innerHTML = `
+                    <div style="text-align:center; padding: 20px 0;">
+                        <div style="width:30px; height:30px; border:2px solid #00f2ff; border-top-color:transparent; border-radius:50%; animation:pulse-geo 1s infinite linear; margin:0 auto 20px;"></div>
+                        <p style="font-family:'Orbitron', sans-serif; font-size:12px; color:#00f2ff;"> TRANSMITTING </p>
+                    </div>
+                `;
+
+                fetch(bookForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        wrapper.innerHTML = `
+                            <div style="text-align:center; padding: 10px 0;">
+                                <div style="font-size:40px; color:#10b981; margin-bottom:15px;">✓</div>
+                                <h3 style="margin-bottom:10px;"> SENT </h3>
+                                <p style="font-size:14px; color:#94a3b8;"> Manual in inbox. </p>
+                            </div>
+                        `;
+                    } else { throw new Error(); }
+                })
+                .catch(() => {
+                    wrapper.innerHTML = `
+                        <div style="text-align:center; padding: 10px 0;">
+                            <div style="font-size:40px; color:#ef4444; margin-bottom:15px;">✕</div>
+                            <h3> ERROR </h3>
+                            <p style="font-size:14px; color:#94a3b8;"> Try again later. </p>
+                        </div>
+                    `;
+                });
+            });
+
+            calculateNetwork();
+        });
+
+        function setLanguage(lang) {
+            const body = document.body;
+            if (lang === 'en') {
+                body.classList.add('en-mode');
+                document.getElementById('ru-btn').classList.remove('active');
+                document.getElementById('en-btn').classList.add('active');
+            } else {
+                body.classList.remove('en-mode');
+                document.getElementById('ru-btn').classList.add('active');
+                document.getElementById('en-btn').classList.remove('active');
+            }
+            calculateNetwork();
+        }
+
+        function calculateNetwork() {
+            const isEn = document.body.classList.contains('en-mode');
+            const selectEl = document.getElementById('module-select');
+            const price = parseFloat(selectEl.value);
+            const moduleName = selectEl.options[selectEl.selectedIndex].getAttribute('data-name');
+            const directCount = parseInt(document.getElementById('direct-range').value);
+            const resonanceCount = parseInt(document.getElementById('resonance-range').value);
+            
+            document.getElementById('direct-val').innerText = directCount;
+            document.getElementById('resonance-val').innerText = resonanceCount;
+            
+            const directIncome = price * 0.40 * directCount;
+            const resonanceIncome = price * 0.20 * resonanceCount;
+            const totalIncome = directIncome + resonanceIncome;
+            
+            const incomeDisplay = document.getElementById('income-display');
+            incomeDisplay.innerText = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(totalIncome);
+            
+            const lifestyle = document.getElementById('lifestyle-text');
+            if (totalIncome === 0) {
+                lifestyle.innerText = "Compiling structural calculation model..."; lifestyle.style.color = "#94a3b8";
+            } else if (totalIncome < 500) {
+                lifestyle.innerText = "Biotech self-payback achieved"; lifestyle.style.color = "#38bdf8";
+            } else if (totalIncome >= 500 && totalIncome < 2000) {
+                lifestyle.innerText = "Stable profit yield / Full financial autonomy"; lifestyle.style.color = "#00f2ff";
+            } else if (totalIncome >= 2000 && totalIncome < 7000) {
+                lifestyle.innerText = "High distribution tier income"; lifestyle.style.color = "#fbbf24";
+            } else {
+                lifestyle.innerText = "Absolute commercial sovereignty and massive scale"; lifestyle.style.color = "#10b981";
+            }
+
+            const totalNodes = directCount + resonanceCount;
+            const entropyDisplay = document.getElementById('entropy-display');
+            entropyDisplay.innerText = totalNodes < 8 ? "Synchronizing Nodes" : "Stable Negentropic Balance";
+            entropyDisplay.style.color = totalNodes < 8 ? "#eab308" : "#10b981";
+            
+            injectFlowerOfLifeSVG(directCount, resonanceCount);
+            
+            const logs = [
+                `REQUEST: Module identification — ${moduleName} (€${price})`,
+                `DIRECT (40%): ${directCount} contracts generated €${directIncome.toFixed(0)}`,
+                `RESONANCE (20%): ${resonanceCount} depth units generated €${resonanceIncome.toFixed(0)}`,
+                `STATUS: Negentropic balance verified. Duplication matrix active.`
+            ];
+            printTerminalLogs(logs);
+        }
+
+        function injectFlowerOfLifeSVG(direct, resonance) {
+            const container = document.getElementById('svg-display-container');
+            const centerX = 100, centerY = 100, R = 15;
+            let svgHtml = `<svg width="260" height="260" viewBox="0 0 200 200" class="fol-pulse">`;
+            
+            svgHtml += `<circle cx="${centerX}" cy="${centerY}" r="9" fill="#00f2ff" />`;
+            svgHtml += `<circle cx="${centerX}" cy="${centerY}" r="15" stroke="#1e295d" stroke-width="0.5" fill="none" />`;
+            
+            for (let i = 0; i < 6; i++) {
+                const angle = (i * 60) * Math.PI / 180;
+                const x = centerX + R * Math.cos(angle);
+                const y = centerY + R * Math.sin(angle);
+                svgHtml += `<circle cx="${x}" cy="${y}" r="15" stroke="#1e295d" stroke-width="0.5" fill="none" opacity="0.6" />`;
+            }
+
+            const pointsDirect = direct > 0 ? direct : 3;
+            for (let i = 0; i < pointsDirect; i++) {
+                const angle = (i * 360 / pointsDirect) * Math.PI / 180;
+                const x = centerX + 45 * Math.cos(angle);
+                const y = centerY + 45 * Math.sin(angle);
+                svgHtml += `<line x1="${centerX}" y1="${centerY}" x2="${x}" y2="${y}" stroke="#1e295d" stroke-width="1.5" />`;
+                svgHtml += `<circle cx="${x}" cy="${y}" r="5" fill="#00f2ff" />`;
+
+                if (resonance > 0) {
+                    const depthPoints = Math.min(Math.ceil(resonance / direct), 4);
+                    for (let j = 0; j < depthPoints; j++) {
+                        const subAngle = angle + (j * 15 * Math.PI / 180);
+                        const subX = x + 25 * Math.cos(subAngle);
+                        const subY = y + 25 * Math.sin(subAngle);
+                        svgHtml += `<line x1="${x}" y1="${y}" x2="${subX}" y2="${subY}" stroke="#7000ff" stroke-width="0.7" stroke-dasharray="1 1" />`;
+                        svgHtml += `<circle cx="${subX}" cy="${subY}" r="3" fill="#10b981" />`;
+                    }
+                }
+            }
+            svgHtml += `</svg>`;
+            svgHtml += `<div style="position:absolute; bottom:15px; text-align:center; width:100%; font-family:sans-serif; font-size:10px; color:#475569; letter-spacing:1px; text-transform:uppercase;">FOL Resonance Matrix</div>`;
+            container.innerHTML = svgHtml;
+        }
+
+        function printTerminalLogs(logArray) {
+            const container = document.getElementById('terminal-log');
+            container.innerHTML = '';
+            const timeStr = new Date().toLocaleTimeString();
+            logArray.forEach((text) => {
+                const p = document.createElement('div');
+                p.className = 'log-line';
+                if (text.includes('STATUS')) p.className += ' system';
+                p.innerHTML = `<span>[${timeStr}]</span> > ${text}`;
+                container.appendChild(p);
+            });
+        }
+    </script>
+</body>
+</html>
